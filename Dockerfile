@@ -3,7 +3,7 @@
 # what /version reports is exactly the build CI verified.
 #
 # Base image pinned by digest; Dependabot proposes new digests (never a new Node major).
-FROM node:24-alpine@sha256:116b800c3754b440ee0aa3ed2f20f5bf3d99a554bfd9adeea09ea8017f6e85f5
+FROM node:24-alpine@sha256:0b019592717d952c939500c73f855a8441f7b6d0b9ad4b4cdcaf086c7de477c4
 WORKDIR /app
 RUN apk add --no-cache su-exec
 COPY server/package.json server/package-lock.json ./server/
