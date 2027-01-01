@@ -32,13 +32,13 @@
 </script>
 
 {#if asset && g}
-  <div class="frame" style:aspect-ratio={aspect ?? g.aspectRatio} class:contain={aspect !== null}>
+  <div class={['frame', { contain: aspect !== null }]} style:aspect-ratio={aspect ?? g.aspectRatio}>
     <div class="crop" style:aspect-ratio={g.aspectRatio} style:--ar={g.aspectRatio}>
       {#if url && asset.mime.startsWith('video/')}
         <!-- Clips loop silently while shown (they have no audio track). -->
         <video src={url} autoplay loop muted playsinline aria-label={alt} style:width="{g.width}%" style:left="{g.left}%" style:top="{g.top}%"></video>
       {:else if url}
-        <img src={url} {alt} class:fade={!instant} style:width="{g.width}%" style:left="{g.left}%" style:top="{g.top}%" draggable="false" />
+        <img src={url} {alt} class={{ fade: !instant }} style:width="{g.width}%" style:left="{g.left}%" style:top="{g.top}%" draggable="false" />
       {/if}
     </div>
   </div>

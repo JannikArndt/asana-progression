@@ -153,7 +153,7 @@
       <canvas bind:this={p3}></canvas>
       <figcaption>Canvas 2D, Display P3 · luma {ranges.p3 ?? '–'}</figcaption>
     </figure>
-    <figure class:hidden={toneReason !== null && status === 'ready'}>
+    <figure class={{ hidden: toneReason !== null && status === 'ready' }}>
       <canvas bind:this={tone}></canvas>
       <figcaption>Software HLG → SDR tone map · luma {ranges.tone ?? '–'}</figcaption>
     </figure>

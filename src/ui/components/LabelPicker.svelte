@@ -38,8 +38,7 @@
   <span class="sides">
     {#each ['R', 'L'] as const as side (side)}
       <button
-        class="side"
-        class:suggested={nextSide(a, sessionLabels) === side}
+        class={['side', { suggested: nextSide(a, sessionLabels) === side }]}
         type="button"
         aria-label="{a.name} {side === 'R' ? 'right' : 'left'}"
         onclick={() => pick(a, side)}>{side}</button
@@ -85,7 +84,7 @@
           </li>
         {/each}
       {:else}
-        {@const a = f.members[0]!}
+        {const a = $derived(f.members[0]!)}
         <li class="row-wrap">
           {#if a.sided}
             {@render sides(a, a.name)}

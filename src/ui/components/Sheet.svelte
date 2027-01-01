@@ -197,13 +197,12 @@
 </script>
 
 <div
-  class="scrim"
-  class:dialog={layer === 'dialog'}
+  class={['scrim', { dialog: layer === 'dialog' }]}
   style:top={viewport ? `${viewport.top}px` : null}
   style:height={viewport ? `${viewport.height}px` : null}
 >
   <div class="backdrop" role="presentation" bind:this={backdrop} onclick={() => close()}></div>
-  <div class="sheet" class:fill role="dialog" aria-modal="true" aria-labelledby={titleId} tabindex="-1" bind:this={sheet}>
+  <div class={['sheet', { fill }]} role="dialog" aria-modal="true" aria-labelledby={titleId} tabindex="-1" bind:this={sheet}>
     <div class="handle">
       <div class="grabber" aria-hidden="true"></div>
       <header>

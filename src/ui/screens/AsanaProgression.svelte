@@ -226,8 +226,8 @@
     {#if letters}
       <div class="segmented letters" role="radiogroup" aria-label="Variant">
         {#each letters.members as m (m.id)}
-          {@const n = memberCounts.get(m.id) ?? 0}
-          <button type="button" role="radio" aria-checked={m.id === id} aria-label={m.name} class:on={m.id === id} onclick={() => chooseLetter(m.id)}>
+          {const n = $derived(memberCounts.get(m.id) ?? 0)}
+          <button type="button" role="radio" aria-checked={m.id === id} aria-label={m.name} class={{ on: m.id === id }} onclick={() => chooseLetter(m.id)}>
             {familyLetter(letters, m)}{#if n}<span class="count tabular">{n}</span>{/if}
           </button>
         {/each}
@@ -237,20 +237,20 @@
       {#if asana.sided}
         <div class="segmented" role="radiogroup" aria-label="Side">
           {#each [['both', 'Both'], ['R', 'Right'], ['L', 'Left']] as const as [value, text] (value)}
-            <button type="button" role="radio" aria-checked={side === value} class:on={side === value} onclick={() => (side = value)}>{text}</button>
+            <button type="button" role="radio" aria-checked={side === value} class={{ on: side === value }} onclick={() => (side = value)}>{text}</button>
           {/each}
         </div>
       {/if}
       {#if repeated}
         <div class="segmented" role="radiogroup" aria-label="Reps">
           {#each [['all', 'All reps'], ['first', 'First'], ['last', 'Last']] as const as [value, text] (value)}
-            <button type="button" role="radio" aria-checked={reps === value} class:on={reps === value} onclick={() => (reps = value)}>{text}</button>
+            <button type="button" role="radio" aria-checked={reps === value} class={{ on: reps === value }} onclick={() => (reps = value)}>{text}</button>
           {/each}
         </div>
       {/if}
       <div class="segmented view" role="radiogroup" aria-label="Layout">
-        <button type="button" role="radio" aria-checked={mode === 'feed'} class:on={mode === 'feed'} onclick={() => (mode = 'feed')}>Feed</button>
-        <button type="button" role="radio" aria-checked={mode === 'grid'} class:on={mode === 'grid'} onclick={() => (mode = 'grid')}>Grid</button>
+        <button type="button" role="radio" aria-checked={mode === 'feed'} class={{ on: mode === 'feed' }} onclick={() => (mode = 'feed')}>Feed</button>
+        <button type="button" role="radio" aria-checked={mode === 'grid'} class={{ on: mode === 'grid' }} onclick={() => (mode = 'grid')}>Grid</button>
       </div>
       {#if mode === 'grid' && viewport.mouse}
         <ColumnStepper value={columns} min={range.min} max={range.max} onchange={setColumns} />
@@ -278,8 +278,8 @@
     {:else if mode === 'feed'}
       <ol class="feed">
         {#each newest as item (item.hold.id)}
-          {@const sum = app.summaries[item.hold.videoId]}
-          {@const a = itemAspect(item)}
+          {const sum = $derived(app.summaries[item.hold.videoId])}
+          {const a = $derived(itemAspect(item))}
           <li>
             <button class="item" type="button" onclick={() => open(item)}>
               <LazyAsset asset={item.still} crop={displayCrop(item.hold)} aspect={a !== null && a < 0.8 ? 0.8 : null} alt="{asana.name} {formatDay(item.date)}">
@@ -318,7 +318,7 @@
         aria-label="Holds, {columns} columns (pinch to change)"
       >
         {#each newest as item (item.hold.id)}
-          {@const sum = app.summaries[item.hold.videoId]}
+          {const sum = $derived(app.summaries[item.hold.videoId])}
           <div role="listitem">
             <button class="tile" type="button" onclick={() => onTile(item)}>
               <LazyAsset asset={columns >= 3 ? (item.thumb ?? item.still) : item.still} crop={displayCrop(item.hold)} aspect={tileAspect} alt="{asana.name} {formatDay(item.date)}">
@@ -357,8 +357,8 @@
 {/if}
 
 {#if framing}
-  {@const hold = app.holds.find((h) => h.id === framing!.hold.id) ?? framing.hold}
-  {@const sum = app.summaries[hold.videoId]}
+  {const hold = $derived(app.holds.find((h) => h.id === framing!.hold.id) ?? framing.hold)}
+  {const sum = $derived(app.summaries[hold.videoId])}
   {#if sum}
     <!-- Sheets sit below full-screen overlays; this one opens from the viewer. -->
     <div class="above-viewer">
@@ -389,7 +389,7 @@
 {/if}
 
 {#if editing?.still && asana}
-  {@const hold = app.holds.find((h) => h.id === editing!.hold.id) ?? editing.hold}
+  {const hold = $derived(app.holds.find((h) => h.id === editing!.hold.id) ?? editing.hold)}
   <CropEditor
     {hold}
     still={editing.still}

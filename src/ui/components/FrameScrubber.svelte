@@ -83,7 +83,7 @@
 <Sheet {title} {onclose} action={{ label: confirmLabel, onclick: () => onconfirm(index / sampleHz) }}>
   <div class="frame" style:aspect-ratio="{frameWidth} / {frameHeight}">
     <canvas bind:this={canvas}></canvas>
-    <div class="hq" class:shown={hqIndex === index} bind:this={hqBox}></div>
+    <div class={['hq', { shown: hqIndex === index }]} bind:this={hqBox}></div>
   </div>
   <div class="time tabular">
     {formatTime(index / sampleHz)}<span class="faint">.{String(Math.round(((index / sampleHz) % 1) * 100)).padStart(2, '0')}</span>

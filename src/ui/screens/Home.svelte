@@ -173,23 +173,23 @@
 </script>
 
 {#snippet tiny(hold: Hold)}
-  {@const sum = app.summaries[hold.videoId]}
+  {const sum = $derived(app.summaries[hold.videoId])}
   {#if sum}
     <TinyFrame videoId={hold.videoId} frameWidth={sum.frameWidth} frameHeight={sum.frameHeight} index={Math.round(hold.bestS * sum.sampleHz)} alt="" />
   {/if}
 {/snippet}
 
 {#snippet sessionTiny(s: Session)}
-  {@const at = sessionTinyFrame(s, app.summaries)}
-  {@const sum = at ? app.summaries[at.videoId] : undefined}
+  {const at = $derived(sessionTinyFrame(s, app.summaries))}
+  {const sum = $derived(at ? app.summaries[at.videoId] : undefined)}
   {#if at && sum}
     <TinyFrame videoId={at.videoId} frameWidth={sum.frameWidth} frameHeight={sum.frameHeight} index={at.index} alt="" />
   {/if}
 {/snippet}
 
 {#snippet sessionThumb(s: Session)}
-  {@const preview = sessionPreview(s, app.holds, captured)}
-  {@const img = preview ? images.get(preview.id) : undefined}
+  {const preview = $derived(sessionPreview(s, app.holds, captured))}
+  {const img = $derived(preview ? images.get(preview.id) : undefined)}
   <!-- The whole frame, centred: place and light make a session recognizable, not the body crop. -->
   {#if img}
     <LazyAsset asset={img} crop={fillCrop(null, img.width, img.height, 1)} aspect={1} alt="">
@@ -212,11 +212,11 @@
       {/if}
     </p>
     {#if selSession}
-      {@const s = selSession}
+      {const s = $derived(selSession)}
       <button class="mini" type="button" aria-label="Open session" onclick={() => openSession(s)}>Open ›</button>
     {/if}
     <button class="mini" type="button" aria-label="All sessions" aria-expanded={tab === 'sessions'} onclick={() => showList(tab !== 'sessions')}>
-      All <span class="chev-mini" class:up={tab === 'sessions'} aria-hidden="true">›</span>
+      All <span class={['chev-mini', { up: tab === 'sessions' }]} aria-hidden="true">›</span>
     </button>
   </div>
 {/snippet}
@@ -234,7 +234,7 @@
       </div>
     {/if}
     <div class="tools">
-      <label class="btn quiet icon import" class:disabled={busy || pipeline.running} aria-label="Import video" title="Import video">
+      <label class={['btn quiet icon import', { disabled: busy || pipeline.running }]} aria-label="Import video" title="Import video">
         <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"
           ><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" /></svg
         >
@@ -294,10 +294,10 @@
         <p class="muted empty">No sessions yet. Import a practice video with + (top right) to find the holds.</p>
       {/if}
       {#each app.sessions as s (s.id)}
-        {@const sum = summarizeSession(s, app.videos, app.summaries)}
-        {@const template = s.templateId ? app.templates.find((t) => t.id === s.templateId) : undefined}
-        {@const extra = [placeLabel(s), s.note].filter(Boolean).join(' · ')}
-        <div class="row session" class:on={s.id === selKey}>
+        {const sum = $derived(summarizeSession(s, app.videos, app.summaries))}
+        {const template = $derived(s.templateId ? app.templates.find((t) => t.id === s.templateId) : undefined)}
+        {const extra = $derived([placeLabel(s), s.note].filter(Boolean).join(' · '))}
+        <div class={['row session', { on: s.id === selKey }]}>
           <button
             class="pick"
             type="button"
@@ -326,14 +326,14 @@
         <h2 class="section-title group">{g.group}</h2>
         <div class="tiles">
           {#each g.families as f (f.members[0]!.id)}
-            {@const st = stats.get(f.members[0]!.id)}
-            {@const pick = picks.get(f.members[0]!.id)}
-            {@const from = pick ? sessionById.get(pick.sessionId) : undefined}
-            <button class="tile asana" class:empty-asana={!st} class:elsewhere={pick && !pick.inSelection} type="button" onclick={() => openFamily(f)}>
+            {const st = $derived(stats.get(f.members[0]!.id))}
+            {const pick = $derived(picks.get(f.members[0]!.id))}
+            {const from = $derived(pick ? sessionById.get(pick.sessionId) : undefined)}
+            <button class={['tile asana', { 'empty-asana': !st, elsewhere: pick && !pick.inSelection }]} type="button" onclick={() => openFamily(f)}>
               <div class="tile-img">
                 {#if pick}
-                  {@const hold = pick.hold}
-                  {@const img = images.get(hold.id)}
+                  {const hold = $derived(pick.hold)}
+                  {const img = $derived(images.get(hold.id))}
                   {#if img}
                     <LazyAsset asset={img} crop={fillCrop(displayCrop(hold), img.width, img.height, 1)} aspect={1} alt="">
                       {#snippet fallback()}{@render tiny(hold)}{/snippet}
@@ -352,7 +352,7 @@
                 {#if f.members.length > 1}
                   ·
                   <span class="letters">
-                    {#each f.members as m (m.id)}<span class:none={!st?.perMember.has(m.id)}>{familyLetter(f, m)}</span>{/each}
+                    {#each f.members as m (m.id)}<span class={{ none: !st?.perMember.has(m.id) }}>{familyLetter(f, m)}</span>{/each}
                   </span>
                 {/if}
               </span>

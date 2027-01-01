@@ -154,10 +154,10 @@
 
     <ol class="list">
       {#each review.videos as video, i (video.id)}
-        {@const offset = offsets.get(video.id) ?? 0}
-        {@const analysis = review.analyses[video.id]}
-        {@const dated = current(video)}
-        {@const source = sourceOf(dated)}
+        {const offset = $derived(offsets.get(video.id) ?? 0)}
+        {const analysis = $derived(review.analyses[video.id])}
+        {const dated = $derived(current(video))}
+        {const source = $derived(sourceOf(dated))}
         <li class="card item" data-video-id={video.id}>
           <div class="row">
             <div class="info">
@@ -200,7 +200,7 @@
             onclick={() => (debugOpen = { ...debugOpen, [video.id]: !debugOpen[video.id] })}
           >
             <span class="section-title">Debug{review.videos.length > 1 ? ` · ${video.fileName}` : ''}</span>
-            <span class="chev" class:open={debugOpen[video.id]} aria-hidden="true">›</span>
+            <span class={['chev', { open: debugOpen[video.id] }]} aria-hidden="true">›</span>
           </button>
           {#if debugOpen[video.id]}
             <DebugPanel
@@ -215,7 +215,7 @@
     </ol>
 
     <div class="add">
-      <label class="btn" class:disabled={adding || pipeline.running}>
+      <label class={['btn', { disabled: adding || pipeline.running }]}>
         + Add videos to this session…
         <input class="visually-hidden" type="file" accept="video/*" multiple disabled={adding || pipeline.running} onchange={onAdd} />
       </label>

@@ -202,8 +202,7 @@
     <button class="btn quiet strong" type="button" onclick={save}>Save</button>
   </header>
   <div
-    class="stage"
-    class:settling
+    class={['stage', { settling }]}
     bind:this={stage}
     onpointerdown={onDown}
     onpointermove={onMove}
@@ -222,9 +221,9 @@
         style:transform="translate({view.tx}px, {view.ty}px)"
       />
     {/if}
-    <div class="mask" class:active={!!grab} style:left="{frame.x}px" style:top="{frame.y}px" style:width="{frame.w}px" style:height="{frame.h}px"></div>
+    <div class={['mask', { active: !!grab }]} style:left="{frame.x}px" style:top="{frame.y}px" style:width="{frame.w}px" style:height="{frame.h}px"></div>
     {#each HANDLES as h (h)}
-      {@const r = handleRect(h)}
+      {const r = $derived(handleRect(h))}
       <div
         class="handle {h}"
         data-handle={h}
@@ -244,7 +243,7 @@
     <p class="hint">{lock === null ? 'Drag a corner or an edge to change the frame; pinch or drag the photo to move it.' : 'Drag a corner to resize; pinch or drag the photo to move it.'}</p>
     <div class="aspects" role="radiogroup" aria-label="Aspect ratio">
       {#each ASPECTS as a (a.id)}
-        <button type="button" role="radio" aria-checked={aspectId === a.id} class:on={aspectId === a.id} onclick={() => setAspect(a.id, a.value)}>{a.label}</button>
+        <button type="button" role="radio" aria-checked={aspectId === a.id} class={{ on: aspectId === a.id }} onclick={() => setAspect(a.id, a.value)}>{a.label}</button>
       {/each}
     </div>
     <div class="actions">

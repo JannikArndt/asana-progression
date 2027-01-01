@@ -268,12 +268,12 @@
       onpointercancel={(e) => onUp(e, true)}
       role="presentation"
     >
-      <div class="track" class:dragging style:transform="translate3d({-index * stageW + dx}px, {dy}px, 0) scale({1 - 0.15 * closing})">
+      <div class={['track', { dragging }]} style:transform="translate3d({-index * stageW + dx}px, {dy}px, 0) scale({1 - 0.15 * closing})">
         {#each items as item, i (item.hold.id)}
-          <div class="slide" class:current={i === index} style:left="{i * stageW}px" style:width="{stageW}px">
+          <div class={['slide', { current: i === index }]} style:left="{i * stageW}px" style:width="{stageW}px">
             {#if Math.abs(i - index) <= 1 && stageW > 0}
-              {@const b = box(item)}
-              {@const crop = displayCrop(item.hold)}
+              {const b = $derived(box(item))}
+              {const crop = $derived(displayCrop(item.hold))}
               <div class="media" style:width="{b.w}px" style:height="{b.h}px">
                 <AssetImage asset={item.still ?? item.thumb} {crop} aspect={b.w / b.h} alt="{title} {formatDay(item.date)}" instant>
                   {#snippet fallback()}
@@ -340,7 +340,7 @@
             <span>{playing ? 'Stop' : 'Clip'}</span>
           </button>
         {/if}
-        <button type="button" aria-pressed={showPose} class:on={showPose} onclick={() => { showPose = !showPose; showBar(); }} disabled={!current.still}>
+        <button type="button" aria-pressed={showPose} class={{ on: showPose }} onclick={() => { showPose = !showPose; showBar(); }} disabled={!current.still}>
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="4.5" r="2" /><path d="M12 7.5v7M5.5 10.5h13M12 14.5l-4 7M12 14.5l4 7" /></svg>
           <span>Pose</span>
         </button>
@@ -349,14 +349,14 @@
           <span>Save</span>
         </button>
         {#if oncover}
-          {@const isCover = coverId === current.hold.id}
-          <button type="button" aria-label="Use as session picture" aria-pressed={isCover} class:on={isCover} onclick={() => { oncover(current); showBar(); }} disabled={!current.still && !current.thumb}>
+          {const isCover = $derived(coverId === current.hold.id)}
+          <button type="button" aria-label="Use as session picture" aria-pressed={isCover} class={{ on: isCover }} onclick={() => { oncover(current); showBar(); }} disabled={!current.still && !current.thumb}>
             <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2" /><path d="M3 16l5-5 4 4 3-3 6 6" /></svg>
             <span>Cover</span>
           </button>
         {/if}
         {#if oncompare}
-          <button type="button" aria-pressed={isReference} class:on={isReference} onclick={() => { oncompare(isReference ? null : current.hold.id); showBar(); }}>
+          <button type="button" aria-pressed={isReference} class={{ on: isReference }} onclick={() => { oncompare(isReference ? null : current.hold.id); showBar(); }}>
             <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2" /><path d="M12 2v20" /></svg>
             <span>Compare</span>
           </button>
@@ -378,8 +378,8 @@
             <button class="btn quiet small" type="button" onclick={() => (pick ? (pick = null) : oncompare?.(null))}>Stop</button>
           </div>
           <div class="modes" role="radiogroup" aria-label="Compare mode">
-            <button type="button" role="radio" aria-checked={compare === 'split'} class:on={compare === 'split'} onclick={() => (compare = 'split')}>Split</button>
-            <button type="button" role="radio" aria-checked={compare === 'fade'} class:on={compare === 'fade'} onclick={() => (compare = 'fade')}>Crossfade</button>
+            <button type="button" role="radio" aria-checked={compare === 'split'} class={{ on: compare === 'split' }} onclick={() => (compare = 'split')}>Split</button>
+            <button type="button" role="radio" aria-checked={compare === 'fade'} class={{ on: compare === 'fade' }} onclick={() => (compare = 'fade')}>Crossfade</button>
           </div>
           <input type="range" min="0" max="100" step="1" bind:value={mix} aria-label="{formatDay(reference.date)} versus {formatDay(current.date)}" />
         </div>
@@ -410,11 +410,11 @@
         {#if others.length}
           <ol class="others" aria-label="Other days">
             {#each others as o (o.hold.id)}
-              {@const img = o.thumb ?? o.still}
+              {const img = $derived(o.thumb ?? o.still)}
               <li>
                 <button
                   type="button"
-                  class:on={pick?.hold.id === o.hold.id}
+                  class={{ on: pick?.hold.id === o.hold.id }}
                   aria-pressed={pick?.hold.id === o.hold.id}
                   aria-label="Compare with {formatDay(o.date, true)}"
                   onclick={() => (pick = pick?.hold.id === o.hold.id ? null : o)}

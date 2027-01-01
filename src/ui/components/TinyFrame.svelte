@@ -40,7 +40,7 @@
   });
 </script>
 
-<div class="tiny" style:aspect-ratio="{frameWidth} / {frameHeight}" class:missing role="img" aria-label={alt}>
+<div class={['tiny', { missing }]} style:aspect-ratio="{frameWidth} / {frameHeight}" role="img" aria-label={alt}>
   <canvas bind:this={canvas} aria-hidden="true"></canvas>
 </div>
 

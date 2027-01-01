@@ -91,7 +91,7 @@
   });
 </script>
 
-<article id="card-{entry.key}" class="card review {status}" class:selected data-status={status}>
+<article id="card-{entry.key}" class={['card review', status, { selected }]} data-status={status}>
   <div class="thumb-wrap" bind:this={thumbWrap}>
     <button
       class="thumb"

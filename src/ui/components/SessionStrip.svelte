@@ -88,9 +88,7 @@
   {#each items as item (item.key)}
     <button
       type="button"
-      class="cell"
-      class:on={item.key === selected}
-      class:text={!item.session}
+      class={['cell', { on: item.key === selected, text: !item.session }]}
       aria-pressed={item.key === selected}
       aria-label={item.label}
       title={item.label}

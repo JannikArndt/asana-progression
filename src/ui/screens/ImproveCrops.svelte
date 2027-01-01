@@ -134,11 +134,11 @@
       <p class="muted">No labeled holds in this session yet.</p>
     {:else}
       <h3 class="pose-name">{nameOf(group[0]!)}</h3>
-      <div class="pair" class:two={group.length === 2}>
+      <div class={['pair', { two: group.length === 2 }]}>
         {#each group as item, k (item.hold.id)}
-          {@const crop = displayCrop(item.hold)}
-          {@const a = aspectOf(item) ?? 3 / 4}
-          {@const st = capture.status[item.hold.id]}
+          {const crop = $derived(displayCrop(item.hold))}
+          {const a = $derived(aspectOf(item) ?? 3 / 4)}
+          {const st = $derived(capture.status[item.hold.id])}
           <section class="pose" aria-label="{nameOf(item)} {sideWord(item)}">
             <button class="photo" type="button" style:--a={a} onclick={() => item.still && (editing = item)} disabled={!item.still} aria-label="Edit crop">
               <AssetImage asset={item.still ?? item.thumb} {crop} aspect={a} alt="{nameOf(item)} {sideWord(item)}">
@@ -154,7 +154,7 @@
               <button class="btn small" type="button" onclick={() => (framing = item)} disabled={!app.summaries[item.hold.videoId]}>Frame</button>
             </div>
             {#if group.length === 2}
-              {@const other = group[1 - k]!}
+              {const other = $derived(group[1 - k]!)}
               <button class="btn quiet small copy" type="button" onclick={() => copyShape(item, other)} disabled={!item.still || !other.still}>
                 Use this shape for {other.hold.side === 'L' ? 'Left' : 'Right'}
               </button>
@@ -179,8 +179,8 @@
 {/if}
 
 {#if framing}
-  {@const hold = app.holds.find((h) => h.id === framing!.hold.id) ?? framing.hold}
-  {@const sum = app.summaries[hold.videoId]}
+  {const hold = $derived(app.holds.find((h) => h.id === framing!.hold.id) ?? framing.hold)}
+  {const sum = $derived(app.summaries[hold.videoId])}
   {#if sum}
     <FrameScrubber
       title="Choose frame · {nameOf(framing)}{hold.side ? ` ${hold.side}` : ''}"
@@ -204,7 +204,7 @@
 {/if}
 
 {#if editing?.still}
-  {@const hold = app.holds.find((h) => h.id === editing!.hold.id) ?? editing.hold}
+  {const hold = $derived(app.holds.find((h) => h.id === editing!.hold.id) ?? editing.hold)}
   <CropEditor
     {hold}
     still={editing.still}

@@ -19,7 +19,7 @@
     {#if preparing}
       <p class="small">Cropping the stills… {preparing.done} / {preparing.total}</p>
     {:else if ready}
-      {@const n = ready.photos.length}
+      {const n = $derived(ready.photos.length)}
       <div class="head">
         <p class="small">
           {n} cropped {n === 1 ? 'photo' : 'photos'} ready ({formatBytes(cropExport.zip?.size ?? 0)}){ready.skipped
@@ -31,7 +31,7 @@
       <MetadataToggle checked={cropExport.metadata} onchange={(on) => cropExport.setMetadata(on)} />
       <div class="actions">
         {#if cropExport.canShare}<button class="btn primary" type="button" onclick={() => cropExport.share()}>Share {n === 1 ? 'photo' : `${n} photos`}…</button>{/if}
-        <button class="btn" class:primary={!cropExport.canShare} type="button" onclick={() => cropExport.save()}>Save ZIP</button>
+        <button class={['btn', { primary: !cropExport.canShare }]} type="button" onclick={() => cropExport.save()}>Save ZIP</button>
       </div>
     {/if}
     {#if error}

@@ -555,7 +555,7 @@
   <header class="top" bind:offsetHeight={headH}>
     <button class="btn quiet" type="button" onclick={() => router.go({ name: 'home', tab: 'sessions' })}>‹ Sessions</button>
     {#if review.session}
-      {@const n = review.session.videoIds.length}
+      {const n = $derived(review.session.videoIds.length)}
       <span class="links">
         {#if counts.labeled}<a class="btn quiet videos-link" href={routeHash({ name: 'session-poses', id })}>Poses ›</a>{/if}
         <a class="btn quiet videos-link" href={routeHash({ name: 'session-videos', id })}>{n} {n === 1 ? 'video' : 'videos'} ›</a>
@@ -566,13 +566,13 @@
   {#if review.loaded && !review.session}
     <p class="muted">This session no longer exists.</p>
   {:else if review.session}
-    {@const session = review.session}
+    {const session = $derived(review.session)}
     <div class="title">
       <h2>{formatDay(session.date, true)}</h2>
       <p class="muted small tabular">
         {formatDuration(duration)} · {counts.labeled} labeled{counts.open ? ` · ${counts.open} open` : ''}
       </p>
-      <button class="place" class:unset={!place} type="button" aria-label={place ? `Location: ${place}. Edit` : 'Add location'} onclick={() => (placeDraft = session.location?.name ?? '')}>
+      <button class={['place', { unset: !place }]} type="button" aria-label={place ? `Location: ${place}. Edit` : 'Add location'} onclick={() => (placeDraft = session.location?.name ?? '')}>
         <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"
           ><path d="M12 21s-6.5-6.1-6.5-11.2a6.5 6.5 0 0 1 13 0C18.5 14.9 12 21 12 21Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" /><circle
             cx="12"
@@ -645,7 +645,7 @@
 
     {#if analysed.length}
       <section class="timeline">
-        <div class="timeline-head" class:stuck bind:this={head}>
+        <div class={['timeline-head', { stuck }]} bind:this={head}>
           <div class="overview-row">
             <TimelineOverview
               durationS={timelineS}
@@ -656,7 +656,7 @@
               onpick={pickOverview}
             />
             <button class="chev-btn" type="button" aria-expanded={graphOpen} aria-label="Timeline graph" onclick={() => (graphOpen = !graphOpen)}>
-              <span class="chev" class:open={graphOpen} aria-hidden="true">›</span>
+              <span class={['chev', { open: graphOpen }]} aria-hidden="true">›</span>
             </button>
           </div>
           {#if graphOpen}
@@ -680,8 +680,8 @@
         </div>
 
         {#snippet gapRow(parts: GapPart[])}
-          {@const total = gapLength(parts)}
-          {@const skipped = gapSkipped(parts)}
+          {const total = $derived(gapLength(parts))}
+          {const skipped = $derived(gapSkipped(parts))}
           <button
             class="gap"
             type="button"
@@ -699,7 +699,7 @@
             {#if row.kind === 'gap'}
               {@render gapRow(row.parts)}
             {:else}
-              {@const entry = row.entry}
+              {const entry = $derived(row.entry)}
               <ReviewCard
                 {entry}
                 number={row.number}
@@ -746,11 +746,11 @@
 {/if}
 
 {#if scrub}
-  {@const f = frameOf(scrub.videoId)}
-  {@const v = review.videos.find((x) => x.id === scrub!.videoId)}
+  {const f = $derived(frameOf(scrub.videoId))}
+  {const v = $derived(review.videos.find((x) => x.id === scrub!.videoId))}
   {#if scrub.mode === 'add'}
-    {@const from = scrub.gap?.startS ?? 0}
-    {@const to = scrub.gap?.endS ?? v?.durationS ?? 0}
+    {const from = $derived(scrub.gap?.startS ?? 0)}
+    {const to = $derived(scrub.gap?.endS ?? v?.durationS ?? 0)}
     <FrameScrubber
       title={scrub.gap ? `Add hold · ${formatTime(offsetOf(scrub.videoId) + from)}–${formatTime(offsetOf(scrub.videoId) + to)}` : 'Add missed hold'}
       confirmLabel="Add hold here"
@@ -799,7 +799,7 @@
       {#if placeChips.length}
         <div class="chips" role="group" aria-label="Places you named">
           {#each placeChips as name (name)}
-            <button type="button" class="chip" class:on={name === placeDraft.trim()} aria-pressed={name === placeDraft.trim()} onclick={() => (placeDraft = name)}>{name}</button>
+            <button type="button" class={['chip', { on: name === placeDraft.trim() }]} aria-pressed={name === placeDraft.trim()} onclick={() => (placeDraft = name)}>{name}</button>
           {/each}
         </div>
       {/if}

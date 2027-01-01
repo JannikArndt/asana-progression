@@ -80,7 +80,7 @@
 
   <label class="grid-label" for="lab-grid">Parameter grid (JSON: <span class="mono">base</span> on top of the defaults, every combination of <span class="mono">vary</span>)</label>
   <textarea id="lab-grid" class="grid mono" bind:value={text} spellcheck="false" autocapitalize="off" autocomplete="off" wrap="off" rows="12"></textarea>
-  <p class="small" class:error={'error' in parsed} class:muted={!('error' in parsed)} aria-live="polite">
+  <p class={['small', { error: 'error' in parsed, muted: !('error' in parsed) }]} aria-live="polite">
     {'error' in parsed ? parsed.error : `${parsed.combos.length} parameter set${parsed.combos.length === 1 ? '' : 's'}`}
   </p>
   <div class="actions">
@@ -92,7 +92,7 @@
     <button class="btn quiet" type="button" onclick={() => (text = defaultText)} disabled={text === defaultText || !!research.labRunning}>Reset grid</button>
   </div>
   {#if research.labRunning}
-    {@const p = research.labRunning}
+    {const p = $derived(research.labRunning)}
     <p class="small muted" role="status">Video {Math.min(p.video + 1, p.videos)} of {p.videos} · set {p.combo} of {p.combos}</p>
   {/if}
   {#if research.error?.kind === 'lab'}<p class="small error" role="alert">{research.error.message}</p>{/if}
@@ -147,7 +147,7 @@
       <button class="btn" type="button" onclick={() => research.prepareReport()}>Export results</button>
     </div>
     {#if research.ready?.kind === 'lab'}
-      {@const r = research.ready}
+      {const r = $derived(research.ready)}
       <div class="ready" role="status">
         <p class="small">Results ready: {r.file.name}, {formatBytes(r.file.size)} ({r.note}).</p>
         <div class="actions">

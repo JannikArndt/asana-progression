@@ -139,7 +139,7 @@
       {:else}
         <div class="segmented" role="radiogroup" aria-label="Columns">
           {#each [1, 2, 3] as n (n)}
-            <button type="button" role="radio" aria-checked={columns === n} class:on={columns === n} onclick={() => (phoneColumns = n)}>{n} {n === 1 ? 'column' : 'columns'}</button>
+            <button type="button" role="radio" aria-checked={columns === n} class={{ on: columns === n }} onclick={() => (phoneColumns = n)}>{n} {n === 1 ? 'column' : 'columns'}</button>
           {/each}
         </div>
       {/if}
@@ -169,9 +169,9 @@
           {#if i === null}
             <li class="gap" aria-hidden="true"></li>
           {:else}
-          {@const item = items[i]!}
-          {@const sum = app.summaries[item.hold.videoId]}
-          {@const name = nameOf(item)}
+          {const item = $derived(items[i]!)}
+          {const sum = $derived(app.summaries[item.hold.videoId])}
+          {const name = $derived(nameOf(item))}
           <li>
             <button class="tile" type="button" onclick={() => (viewerIndex = i)}>
               <LazyAsset asset={columns >= 3 ? (item.thumb ?? item.still) : item.still} crop={displayCrop(item.hold)} aspect={tileAspect} alt={name}>
@@ -216,8 +216,8 @@
 {/if}
 
 {#if framing}
-  {@const hold = app.holds.find((h) => h.id === framing!.hold.id) ?? framing.hold}
-  {@const sum = app.summaries[hold.videoId]}
+  {const hold = $derived(app.holds.find((h) => h.id === framing!.hold.id) ?? framing.hold)}
+  {const sum = $derived(app.summaries[hold.videoId])}
   {#if sum}
     <!-- Sheets sit below full-screen overlays; this one opens from the viewer. -->
     <div class="above-viewer">
@@ -244,7 +244,7 @@
 {/if}
 
 {#if editing?.still}
-  {@const hold = app.holds.find((h) => h.id === editing!.hold.id) ?? editing.hold}
+  {const hold = $derived(app.holds.find((h) => h.id === editing!.hold.id) ?? editing.hold)}
   <CropEditor
     {hold}
     still={editing.still}

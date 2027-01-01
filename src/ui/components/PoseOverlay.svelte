@@ -19,10 +19,10 @@
     <rect class="box" x={o.box.x} y={o.box.y} width={o.box.w} height={o.box.h} />
   {/if}
   {#each o.lines as l, i (i)}
-    <line class="bone" class:dim={l.dim} x1={l.x1} y1={l.y1} x2={l.x2} y2={l.y2} />
+    <line class={['bone', { dim: l.dim }]} x1={l.x1} y1={l.y1} x2={l.x2} y2={l.y2} />
   {/each}
   {#each o.points as p, i (i)}
-    <circle class="joint" class:dim={p.dim} cx={p.x} cy={p.y} r="3.5" />
+    <circle class={['joint', { dim: p.dim }]} cx={p.x} cy={p.y} r="3.5" />
   {/each}
 </svg>
 

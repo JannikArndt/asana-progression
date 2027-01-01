@@ -55,7 +55,7 @@
       <MetadataToggle checked={cropExport.metadata} onchange={(on) => cropExport.setMetadata(on)} />
       <div class="actions">
         {#if canShare}<button class="btn primary" type="button" onclick={share}>Share…</button>{/if}
-        <button class="btn" class:primary={!canShare} type="button" onclick={() => file && saveFile(file)}>Save</button>
+        <button class={['btn', { primary: !canShare }]} type="button" onclick={() => file && saveFile(file)}>Save</button>
         {#if server.mode === 'server' && server.signedIn}
           <button class="btn" type="button" onclick={() => offerShareLink('hold', item.hold.id, file?.name.replace(/\.jpg$/, '') ?? 'Asana')}>Link…</button>
         {/if}

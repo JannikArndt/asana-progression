@@ -105,7 +105,7 @@
 
     <ol class="entries">
       {#each template.entries as e, i (i)}
-        <li class:on={selected === i}>
+        <li class={{ on: selected === i }}>
           <button class="entry" type="button" onclick={() => (selected = selected === i ? null : i)} aria-pressed={selected === i}>
             <span class="num tabular">{i + 1}</span>
             <span class="label">{nameOf.get(e.asanaId) ?? e.asanaId}{e.side ? ` ${e.side}` : ''}</span>
@@ -142,7 +142,7 @@
       <input type="search" placeholder="Search asanas" bind:value={query} autocomplete="off" />
       <div class="segmented" role="radiogroup" aria-label="Sides for sided asanas">
         {#each [['both', 'R then L'], ['R', 'R only'], ['L', 'L only']] as const as [value, text] (value)}
-          <button type="button" role="radio" aria-checked={sides === value} class:on={sides === value} onclick={() => (sides = value)}>{text}</button>
+          <button type="button" role="radio" aria-checked={sides === value} class={{ on: sides === value }} onclick={() => (sides = value)}>{text}</button>
         {/each}
       </div>
       <ul class="results">

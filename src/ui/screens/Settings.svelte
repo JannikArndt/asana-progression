@@ -214,7 +214,7 @@
     <h3 class="section-title">Appearance</h3>
     <div class="segmented" role="radiogroup" aria-label="Appearance">
       {#each [['system', 'System'], ['light', 'Light'], ['dark', 'Dark']] as const as [p, label] (p)}
-        <button type="button" role="radio" aria-checked={theme.pref === p} class:on={theme.pref === p} onclick={() => theme.set(p)}>{label}</button>
+        <button type="button" role="radio" aria-checked={theme.pref === p} class={{ on: theme.pref === p }} onclick={() => theme.set(p)}>{label}</button>
       {/each}
     </div>
   </section>
@@ -244,13 +244,13 @@
       <button class="btn primary" type="button" onclick={() => backup.export(includeSamples)} disabled={!!backup.exporting || !!backup.importing}>
         {backup.exporting ? `Preparing… ${percent(backup.exporting)} %` : 'Create backup'}
       </button>
-      <label class="btn file" class:disabled={!!backup.importing || !!backup.exporting}>
+      <label class={['btn file', { disabled: !!backup.importing || !!backup.exporting }]}>
         {backup.importing ? (backup.importing.phase === 'reading' ? 'Reading…' : `Importing… ${percent(backup.importing)} %`) : 'Import backup…'}
         <input type="file" accept=".zip,application/zip" onchange={pickBackup} disabled={!!backup.importing || !!backup.exporting} />
       </label>
     </div>
     {#if backup.ready}
-      {@const r = backup.ready}
+      {const r = $derived(backup.ready)}
       <div class="ready" role="status">
         <p class="small">
           Backup ready: {r.file.name}, {formatBytes(r.file.size)}{r.manifest.missingFiles.length
@@ -270,7 +270,7 @@
     <h3 class="section-title">Clips</h3>
     <div class="segmented" role="radiogroup" aria-label="Clip quality">
       {#each [['720p', '720p'], ['1080p', '1080p'], ['original', 'Original']] as const as [q, label] (q)}
-        <button type="button" role="radio" aria-checked={app.clipQuality === q} class:on={app.clipQuality === q} onclick={() => app.setClipQuality(q)}>{label}</button>
+        <button type="button" role="radio" aria-checked={app.clipQuality === q} class={{ on: app.clipQuality === q }} onclick={() => app.setClipQuality(q)}>{label}</button>
       {/each}
     </div>
     <p class="small muted">
@@ -381,7 +381,7 @@
       <button class="btn" type="button" onclick={() => router.go({ name: 'lab' })}>Detection lab ›</button>
     </div>
     {#if research.ready?.kind === 'export'}
-      {@const r = research.ready}
+      {const r = $derived(research.ready)}
       <div class="ready" role="status">
         <p class="small">Research data ready: {r.file.name}, {formatBytes(r.file.size)} ({r.note}).</p>
         <div class="actions">

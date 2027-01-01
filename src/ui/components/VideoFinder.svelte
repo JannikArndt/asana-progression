@@ -81,7 +81,7 @@
     {/if}
     <ul class="videos">
       {#each day.videos as video (video.id)}
-        {@const summary = app.summaries[video.id]}
+        {const summary = $derived(app.summaries[video.id])}
         <li class="video" data-needed-video={video.id}>
           <div class="frame">
             {#if summary}
@@ -103,7 +103,7 @@
       {/each}
     </ul>
   {/each}
-  <label class="btn primary pick" class:busy aria-disabled={busy}>
+  <label class={['btn primary pick', { busy }]} aria-disabled={busy}>
     {busy ? 'Checking…' : videos.length === 1 ? 'Select video' : `Select ${videos.length} videos`}
     <input class="visually-hidden" type="file" accept="video/*" multiple disabled={busy} onchange={pick} />
   </label>

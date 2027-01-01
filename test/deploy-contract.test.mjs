@@ -37,6 +37,19 @@ test("every workflow declares permissions and every job a timeout", () => {
   }
 });
 
+// GitHub may start two queued runs out of order; a run that checked out its
+// own commit then put the older build back live (maengelmelder, 2026-12-20).
+test("a deploy run ships the branch's tip, exactly as verify checked it", () => {
+  const y = read(".github/workflows/deploy.yml");
+  const checkouts = [...y.matchAll(/uses: actions\/checkout@.*\n(?: {8}id: .*\n)?(?: {8}with:\n((?: {10}.*\n)+))?/g)];
+  assert.ok(checkouts.length > 0, "no checkout found");
+  for (const [, inputs] of checkouts)
+    assert.match(inputs ?? "", /^ {10}ref: \$\{\{ .*(github\.ref|needs\.verify\.outputs\.sha)\b/m, "a checkout without ref: takes the commit that started the run");
+  const byBranch = [...y.matchAll(/caprover@\S+ deploy .* -b /g)].length;
+  if (byBranch && /^ {4}needs: \[?verify/m.test(y))
+    assert.equal([...y.matchAll(/git reset --hard \$\{\{ needs\.verify\.outputs\.sha \}\}/g)].length, byBranch, "a deploy must ship the commit verify checked");
+});
+
 test("CLAUDE.md exists and names every npm script", () => {
   assert.ok(has("CLAUDE.md"), "CLAUDE.md is missing");
   if (!has("package.json")) return;
